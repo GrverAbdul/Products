@@ -29,5 +29,28 @@ def init_db():
         db.create_all()
         print("BASE DE DATOS CREADA")
 
+def insert_products():
+    with app.app_context():
+
+        product1 = Product(
+            name="Laptop",
+            price=3500.50,
+            stock=5
+        )
+
+        product2 = Product(
+            name="Mouse",
+            price=120,
+            stock=10
+        )
+
+        db.session.add(product1)
+        db.session.add(product2)
+
+        db.session.commit()
+
+        print("PRODUCTOS INSERTADOS")
+
 if __name__ == "__main__":
     init_db()
+    insert_products()
